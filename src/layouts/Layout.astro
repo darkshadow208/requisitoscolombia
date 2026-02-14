@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import ScrollToTop from '../components/ui/ScrollToTop.astro';
+import SearchModal from '../components/ui/SearchModal.astro';
+import { getImage } from 'astro:assets';
+import ogImageSource from '../assets/images/tusanagustin2.jpg';
+
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+
+// Optimize the OG image
+const optimizedOgImage = await getImage({ src: ogImageSource, width: 1200, height: 630 });
+const ogImageUrl = new URL(optimizedOgImage.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+	<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Guía completa sobre los requisitos para casarse en Colombia como extranjero. Checklist de documentos, trámites notariales y asesoría experta con Tu San Agustín.">
+        <meta name="keywords" content="tusanagustin, requisitos matrimonio colombia, bodas destino colombia, legal marriage colombia, wedding planner colombia, trámites boda colombia, matrimonio extranjero colombia, requisitos para casarse en colombia">
+        <meta name="author" content="Tu San Agustín">
+        
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content={Astro.url}>
+        <meta property="og:title" content={`${title} | Tu San Agustín`}>
+        <meta property="og:description" content="Todo lo que necesitas saber para tu boda legal en Colombia. Requisitos, tiempos y servicios de concierge legal para parejas internacionales.">
+        <meta property="og:image" content={ogImageUrl}>
+        <meta property="og:site_name" content="Tu San Agustín">
+        <meta property="og:locale" content="es_CO">
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image">
+        <meta property="twitter:url" content={Astro.url}>
+        <meta property="twitter:title" content={`${title} | Tu San Agustín`}>
+        <meta property="twitter:description" content="Guía de requisitos legales para bodas de extranjeros en Colombia. Planeación sin estrés con expertos en bodas destino.">
+        <meta property="twitter:image" content={ogImageUrl}>
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        
+        <title>{title} | Tu San Agustín</title>
+	</head>
+
+	<body class="min-h-screen font-sans antialiased">
+		<slot />
+        <ScrollToTop />
+        <SearchModal />
+	</body>
+</html>
